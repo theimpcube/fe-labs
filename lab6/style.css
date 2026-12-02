@@ -1,0 +1,55 @@
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  margin: 0;
+  background: #eef5f5;
+  color: #1f2d2d;
+}
+header {
+  background: #218f8f;
+  color: #fff;
+  padding: 20px 30px;
+}
+header h1 { margin: 0 0 6px; font-size: 24px; }
+header code { background: rgba(255,255,255,.2); padding: 1px 5px; border-radius: 4px; }
+.actions { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+button {
+  padding: 9px 20px;
+  border: none;
+  border-radius: 6px;
+  background: #f5f521;
+  color: #1a1a5c;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+}
+button.secondary { background: rgba(255,255,255,.2); color: #fff; }
+button:disabled { opacity: .6; cursor: wait; }
+#status { font-size: 14px; }
+
+#users {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 20px;
+  padding: 30px;
+}
+.card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0,0,0,.08);
+  padding: 22px;
+  text-align: center;
+  animation: appear .3s ease-out;
+}
+.card img {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  border: 4px solid #218f8f;
+  object-fit: cover;
+}
+.card h2 { font-size: 19px; margin: 12px 0 10px; }
+.card dl { margin: 0; text-align: left; font-size: 14px; }
+.card dt { color: #6b7c7c; font-size: 12px; text-transform: uppercase; margin-top: 8px; }
+.card dd { margin: 2px 0 0; font-weight: 600; }
+.error { color: #c0392b; }
+@keyframes appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }

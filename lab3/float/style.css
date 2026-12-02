@@ -1,0 +1,41 @@
+/* ЛР №3, завдання 1: блочна верстка на float (варіант 21 → макет 1) */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.wrapper {
+  width: 80%;              /* ширина у відсотках */
+  margin: 40px auto;
+}
+.header, .footer {
+  width: 100%;
+  background: #219fc7;
+  color: #fff;
+  text-align: center;
+  padding: 18px 0;
+}
+.img-label { font-size: 22px; font-weight: bold; letter-spacing: 1px; }
+
+/* clearfix: батьківський блок охоплює плаваючі колонки */
+.content::after { content: ""; display: block; clear: both; }
+
+.col {
+  float: left;
+  width: 50%;              /* дві колонки по 50% */
+  min-height: 240px;
+  padding: 20px 30px;
+  color: #fff;
+}
+.col h2 { margin-top: 10px; }
+.col-left  { background: #8f8ffb; }
+.col-right { background: #ade3f3; color: #1d4b5a; }
+
+.footer { clear: both; }
+
+/* адаптивність: на вузьких екранах колонки стають одна під одною */
+@media (max-width: 600px) {
+  .wrapper { width: 95%; }
+  .col { float: none; width: 100%; }
+}

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="keywords" content="Щербина Дмитро, ІК-41, КПІ, HTML5, лабораторна робота, Київ">
+  <meta name="description" content="Персональна сторінка студента групи ІК-41 Щербини Дмитра Андрійовича. Лабораторна робота №4 з курсу «Основи FE-технологій».">
+  <meta name="author" content="Щербина Дмитро Андрійович">
+  <link rel="stylesheet" href="style.css">
+  <title>Щербина Д.А., ІК-41, ЛР №4, варіант 21</title>
+</head>
+<body>
+  <header>
+    <h1>Персональна сторінка</h1>
+    <p class="hint">Клікніть на 2-й елемент (дата й місце народження), а потім на 3-й (освіта).</p>
+  </header>
+
+  <main>
+    <section id="about">
+      <h2 id="el1">Щербина Дмитро Андрійович</h2>
+      <p id="el2">Народився 12 грудня 2002 року в місті Київ, Україна.</p>
+      <p id="el3" class="education">Закінчив школу №106 у 2018 році. Зараз навчаюся
+        в Національному технічному університеті України «Київський політехнічний інститут
+        імені Ігоря Сікорського» на кафедрі інформаційних систем та технологій, група ІК-41.</p>
+    </section>
+
+    <section id="hobby">
+      <h3>Моє хобі</h3>
+      <ul>
+        <li>Програмування та веб-розробка</li>
+        <li>Комп'ютерні ігри</li>
+        <li>Футбол</li>
+        <li>Музика</li>
+      </ul>
+    </section>
+
+    <section id="films">
+      <h3>Улюблені фільми</h3>
+      <ol>
+        <li>«Інтерстеллар» (2014, реж. Крістофер Нолан)</li>
+        <li>«Матриця» (1999, реж. Вачовскі)</li>
+        <li>«Початок» (2010, реж. Крістофер Нолан)</li>
+      </ol>
+    </section>
+
+    <section id="city">
+      <h3>Улюблене місто — Київ</h3>
+      <p>Моє улюблене місто — Київ, де я народився і навчаюся. Найбільше люблю Поділ
+        і набережну Дніпра: увечері, коли засвічуються мости й ліхтарі, з Володимирської гірки
+        відкривається чудовий краєвид на річку й лівий берег. Також люблю гуляти Андріївським
+        узвозом, Хрещатиком і парками над Дніпром.</p>
+      <figure>
+        <div id="gallery">
+          <a href="https://kyivcity.gov.ua/" target="_blank" rel="noopener">
+            <img class="city-photo" src="img/kyiv.jpg" alt="Вечірній Поділ і Дніпро, Київ" width="600" height="266">
+          </a>
+        </div>
+        <figcaption>Вечірній Поділ і Дніпро, Київ. Натисніть на фото, щоб перейти на офіційний портал Києва.</figcaption>
+      </figure>
+      <div class="controls">
+        <button type="button" id="btn-add">Додати</button>
+        <button type="button" id="btn-zoom-in">Збільшити</button>
+        <button type="button" id="btn-zoom-out">Зменшити</button>
+        <button type="button" id="btn-remove">Видалити</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Щербина Д.А., ІК-41</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

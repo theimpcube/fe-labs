@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Щербина Д.А., ІК-41, ЛР №5, варіант 21</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>ЛР №5. Події. Регулярні вирази</h1>
+
+  <section>
+    <h2>Завдання 1. Форма з перевіркою регулярними виразами</h2>
+    <p class="note">Варіант 21 → рядок 6 таблиці 1 → поля 1, 7, 8, 9, 10 таблиці 2.</p>
+    <form id="student-form" novalidate>
+      <div class="row" data-field="pib">
+        <label for="pib">ПІБ</label>
+        <input id="pib" name="pib" type="text" placeholder="Щербина Д.А.">
+        <span class="format">ТТТТТТ Т.Т.</span>
+        <span class="error"></span>
+      </div>
+      <div class="row" data-field="birth">
+        <label for="birth">Дата народж.</label>
+        <input id="birth" name="birth" type="text" placeholder="12.12.2002">
+        <span class="format">ЧЧ.ЧЧ.ЧЧЧЧ</span>
+        <span class="error"></span>
+      </div>
+      <div class="row" data-field="address">
+        <label for="address">Адреса</label>
+        <input id="address" name="address" type="text" placeholder="м. Київ">
+        <span class="format">м. Назва</span>
+        <span class="error"></span>
+      </div>
+      <div class="row" data-field="email">
+        <label for="email">e-mail</label>
+        <input id="email" name="email" type="text" placeholder="dmytro@gmail.com">
+        <span class="format">тттттт@ттттт.com</span>
+        <span class="error"></span>
+      </div>
+      <div class="row" data-field="telegram">
+        <label for="telegram">Telegram</label>
+        <input id="telegram" name="telegram" type="text" placeholder="@D_Shcherbyna">
+        <span class="format">@Т_ТТТТТ</span>
+        <span class="error"></span>
+      </div>
+      <button type="submit">Надіслати</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Завдання 2. Таблиця 6×6</h2>
+    <p class="note">Клітинка №21: наведення — випадковий колір, клік — колір з палітри,
+      подвійний клік — зміна кольору всього рядка (варіант 21 → варіант 1 завдання 2).</p>
+    <label class="palette">Колір з палітри: <input type="color" id="palette" value="#218f8f"></label>
+    <table id="grid"></table>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+/* ЛР №2, завдання 2 (варіант 21 → зображення варіанта 1: світлофор) */
+
+.demo {
+  display: flex;
+  gap: 80px;
+  align-items: flex-start;
+  margin-top: 20px;
+}
+.demo-item { text-align: center; }
+
+/* Корпус світлофора (спільний для обох способів) */
+.traffic {
+  width: 90px;
+  height: 230px;
+  background-color: #d9d9d9;
+  border: 2px solid #555;
+  border-radius: 16px;
+  margin: 0 auto;
+}
+.light {
+  display: block;
+  width: 56px;
+  height: 56px;
+  border: 2px solid #333;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+.red    { background-color: #ff1a1a; }
+.yellow { background-color: #ffff00; }
+.green  { background-color: #00b050; }
+
+/* ---------- Спосіб 1: position ---------- */
+.traffic-position {
+  position: relative;          /* контейнер для абсолютно позиційованих сигналів */
+}
+.traffic-position .light {
+  position: absolute;
+  left: 17px;                  /* (90 - 56) / 2 */
+}
+.traffic-position .red    { top: 14px; }
+.traffic-position .yellow { top: 87px; }
+.traffic-position .green  { top: 160px; }
+
+/* ---------- Спосіб 2: transform ---------- */
+/* Сигнали стоять у звичайному потоці один на одному (0, 56, 112 px),
+   а на місце їх переносить transform: translate(). */
+.traffic-transform .light {
+  transform-origin: center;
+}
+.traffic-transform .red    { transform: translate(17px, 14px); }
+.traffic-transform .yellow { transform: translate(17px, 31px); }   /* 87 - 56  */
+.traffic-transform .green  { transform: translate(17px, 48px); }   /* 160 - 112 */
+
+/* невеликий бонус: при наведенні сигнал збільшується (transform: scale) */
+.traffic-transform .light:hover {
+  transform: translate(17px, var(--y, 0)) scale(1.1);
+}
+.traffic-transform .red    { --y: 14px; }
+.traffic-transform .yellow { --y: 31px; }
+.traffic-transform .green  { --y: 48px; }

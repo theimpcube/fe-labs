@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Лабораторна робота №2: таблиці в HTML5 та зображення засобами CSS3">
+  <title>Щербина Д.А., ІК-41, ЛР №2, варіант 21</title>
+  <!-- Завдання 2: стилі зображень в окремому файлі -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Завдання 1: стилі таблиці в цьому ж файлі -->
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; margin: 30px; color: #222; }
+    h1 { font-size: 24px; }
+    h2 { font-size: 20px; margin-top: 40px; }
+
+    table.variant {
+      width: 100%;
+      max-width: 900px;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    table.variant td {
+      border: 2px solid #555;
+      height: 42px;
+      padding: 6px 10px;
+      text-align: center;
+      font-size: 17px;
+      font-weight: bold;
+      transition: background-color .25s, color .25s;
+    }
+    /* 1-й рядок: #nn8f8f, nn = 21 */
+    tbody.row-1 td { background-color: #218f8f; color: #0b1a1a; }
+    /* 2-й рядок: #f5f5nn, nn = 21 */
+    tbody.row-2 td { background-color: #f5f521; color: #1a1a5c; }
+
+    /* Наведення: кольори змінюються на протилежні (інвертовані) */
+    tbody.row-1:hover td { background-color: #de7070; color: #000000; }
+    tbody.row-2:hover td { background-color: #0a0ade; color: #f5f5ff; }
+  </style>
+</head>
+<body>
+  <h1>Лабораторна робота №2. Варіант 21</h1>
+
+  <h2>Завдання 1. Таблиця</h2>
+  <table class="variant">
+    <colgroup>
+      <col style="width: 22%"><col style="width: 22%"><col style="width: 22%">
+      <col style="width: 11%"><col style="width: 11%">
+    </colgroup>
+    <!-- 1-й рядок таблиці: ПІБ виконавця -->
+    <tbody class="row-1">
+      <tr>
+        <td colspan="2" rowspan="2">Щербина</td>
+        <td>Дмитро</td>
+        <td rowspan="2">Д.</td>
+        <td rowspan="2">А.</td>
+      </tr>
+      <tr>
+        <td>Андрійович</td>
+      </tr>
+    </tbody>
+    <!-- 2-й рядок таблиці: група, номер ЛР, номер варіанта -->
+    <tbody class="row-2">
+      <tr>
+        <td>Група</td>
+        <td rowspan="2">Лаб. робота №2</td>
+        <td rowspan="2">Варіант 21</td>
+        <td colspan="2" rowspan="2">2026</td>
+      </tr>
+      <tr>
+        <td>ІК-41</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Завдання 2. Світлофор засобами CSS</h2>
+  <div class="demo">
+    <div class="demo-item">
+      <div class="traffic traffic-position">
+        <span class="light red"></span>
+        <span class="light yellow"></span>
+        <span class="light green"></span>
+      </div>
+      <p>1 — за допомогою <code>position</code></p>
+    </div>
+    <div class="demo-item">
+      <div class="traffic traffic-transform">
+        <span class="light red"></span>
+        <span class="light yellow"></span>
+        <span class="light green"></span>
+      </div>
+      <p>2 — за допомогою <code>transform</code></p>
+    </div>
+  </div>
+</body>
+</html>

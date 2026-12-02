@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Locksmith — верстка сайту за зразком. ЛР №8, варіант 21">
+  <title>Щербина Д.А., ІК-41, ЛР №8, варіант 21</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo">Locksmith</a>
+      <input type="checkbox" id="menu-toggle" class="menu-toggle">
+      <label for="menu-toggle" class="burger" aria-label="Меню"><span></span><span></span><span></span></label>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="#" class="active">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#store">Shop</a></li>
+          <li><a href="#">Pages</a></li>
+          <li><a href="#">News</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a href="tel:1234567890" class="btn btn-yellow phone">1234 5678 90</a>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <button class="hero-arrow prev" aria-label="Попередній слайд">&#8249;</button>
+    <div class="hero-box">
+      <span class="subtitle">Best Locksmith</span>
+      <h1>We Provide Best Locksmith Services All Over World</h1>
+      <a href="#contact" class="btn btn-yellow">Contact us</a>
+    </div>
+    <button class="hero-arrow next" aria-label="Наступний слайд">&#8250;</button>
+  </section>
+
+  <!-- ============ QUOTE FORM ============ -->
+  <div class="container">
+    <form class="quote" id="contact" action="#" method="post">
+      <h2>Get a quote</h2>
+      <input type="text" name="name" placeholder="Name" aria-label="Name">
+      <input type="tel" name="phone" placeholder="Phone" aria-label="Phone">
+      <select name="service" aria-label="Services">
+        <option value="">Services</option>
+        <option>Locksmith Services</option>
+        <option>Safes &amp; Locks</option>
+        <option>Access Control</option>
+        <option>Security Doors</option>
+        <option>Alarm System</option>
+        <option>Video Surveillance</option>
+      </select>
+      <button type="submit" class="btn btn-dark">Get a quote</button>
+    </form>
+  </div>
+
+  <!-- ============ SERVICES ============ -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-title center">
+        <span class="subtitle">Our services</span>
+        <h2>Services we offer</h2>
+      </div>
+      <div class="services-grid">
+        <article class="service">
+          <div class="diamond"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="1"/><path d="M10 12h4v4h-4zM11 12v-1.5a1 1 0 0 1 2 0V12"/></svg></div>
+          <div><h3>Locksmith Services</h3><p>Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis.</p></div>
+        </article>
+        <article class="service">
+          <div class="diamond"><svg viewBox="0 0 24 24"><path d="M7 18h10M8 18v-6a4 4 0 0 1 8 0v6M12 4v2M5 7l1.5 1.5M19 7l-1.5 1.5"/></svg></div>
+          <div><h3>Safes &amp; Locks</h3><p>Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis.</p></div>
+        </article>
+        <article class="service">
+          <div class="diamond"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="1"/><path d="M4 9h16M10 14h4v3h-4zM11 14v-1a1 1 0 0 1 2 0v1"/></svg></div>
+          <div><h3>Access Control</h3><p>Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis.</p></div>
+        </article>
+        <article class="service">
+          <div class="diamond"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/><path d="M12 12l6-6"/></svg></div>
+          <div><h3>Security Doors</h3><p>Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis.</p></div>
+        </article>
+        <article class="service">
+          <div class="diamond"><svg viewBox="0 0 24 24"><rect x="7" y="4" width="10" height="16" rx="1"/><path d="M9 8h6M9 11h6M10 15a2 2 0 0 0 4 0"/></svg></div>
+          <div><h3>Alarm System</h3><p>Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis.</p></div>
+        </article>
+        <article class="service">
+          <div class="diamond"><svg viewBox="0 0 24 24"><path d="M4 9l11-3 2 5-11 3zM8 13l1 4H5M17 9h3v3"/></svg></div>
+          <div><h3>Video Surveillance</h3><p>Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHY CHOOSE US + STATS ============ -->
+  <section class="why" id="about">
+    <div class="container">
+      <div class="why-card">
+        <div class="why-photos">
+          <img src="img/why-camera.jpg" alt="Камера спостереження" class="ph-camera">
+          <img src="img/why-keypad.jpg" alt="Кодовий замок і ключ" class="ph-keypad">
+          <img src="img/why-lock.jpg" alt="Дверний замок" class="ph-lock">
+        </div>
+        <div class="why-text">
+          <span class="subtitle">Why choose us</span>
+          <h2>Why choose us?</h2>
+          <p>Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+            Quis ipsum suspendisse ultrices gravida lacus vel facilisis.</p>
+          <ul class="checklist">
+            <li>Safes &amp; Safe Deposit Boxes</li>
+            <li>Car Locksmith &amp; Car Alarm Systems</li>
+            <li>Residential Locksmith &amp; Commercial Locksmith</li>
+            <li>We Are Awesome People To Meet</li>
+            <li>Digital &amp; Electronic Lock</li>
+          </ul>
+          <a href="#contact" class="btn btn-dark">Get a quote</a>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><circle cx="5.5" cy="9" r="2.2"/><circle cx="18.5" cy="9" r="2.2"/><path d="M6 20v-3a6 6 0 0 1 12 0v3zM1.5 18v-2a4 4 0 0 1 4-4M22.5 18v-2a4 4 0 0 0-4-4"/></svg>
+          <strong>25k+</strong><span>Happy Customers</span>
+        </div>
+        <div class="stat">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+          <strong>16</strong><span>World Wide Branch</span>
+        </div>
+        <div class="stat">
+          <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8v8M10 10h3a1.5 1.5 0 0 1 0 3h-2a1.5 1.5 0 0 0 0 3h3"/></svg>
+          <strong>28k+</strong><span>Project Complete</span>
+        </div>
+        <div class="stat">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M12 6l1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L9 8.3l2-.3zM8 14l-2 7 3-1.5 2 2.5 1-5M16 14l2 7-3-1.5-2 2.5"/></svg>
+          <strong>36</strong><span>Award Winner</span>
+        </div>
+        <div class="stat">
+          <svg viewBox="0 0 24 24"><path d="M3 10h14l-2 9H5zM6 10l3-5M14 10l-3-5"/><circle cx="18" cy="16" r="4"/><path d="M18 14v4M16 16h4"/></svg>
+          <strong>74k+</strong><span>Products sold</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STORE ============ -->
+  <section class="store" id="store">
+    <div class="container">
+      <div class="store-head">
+        <div class="section-title">
+          <span class="subtitle">Our products</span>
+          <h2>Locksmith store</h2>
+        </div>
+        <a href="#" class="btn btn-outline">View all</a>
+      </div>
+      <div class="products">
+        <article class="product">
+          <div class="product-img"><img src="img/product-1.jpg" alt="IP camera"></div>
+          <div class="product-row"><span class="price">$55.0</span><span class="stars" aria-label="5 stars">★★★★★</span></div>
+          <p>Eiusmod tempor incid</p>
+        </article>
+        <article class="product">
+          <div class="product-img"><img src="img/product-2.jpg" alt="Deadbolt lock set"></div>
+          <div class="product-row"><span class="price">$55.0</span><span class="stars" aria-label="5 stars">★★★★★</span></div>
+          <p>Eiusmod tempor incid</p>
+        </article>
+        <article class="product">
+          <div class="product-img"><img src="img/product-3.jpg" alt="Cable lock"></div>
+          <div class="product-row"><span class="price">$55.0</span><span class="stars" aria-label="5 stars">★★★★★</span></div>
+          <p>Eiusmod tempor incid</p>
+        </article>
+        <article class="product">
+          <div class="product-img"><img src="img/product-4.jpg" alt="Safe box"></div>
+          <div class="product-row"><span class="price">$55.0</span><span class="stars" aria-label="5 stars">★★★★★</span></div>
+          <p>Eiusmod tempor incid</p>
+        </article>
+        <article class="product">
+          <div class="product-img"><img src="img/product-5.jpg" alt="Smart lock"></div>
+          <div class="product-row"><span class="price">$55.0</span><span class="stars" aria-label="5 stars">★★★★★</span></div>
+          <p>Eiusmod tempor incid</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="#" class="logo light">Locksmith</a>
+      <p>&copy; 2026 Щербина Д.А., ІК-41. Верстка за зразком, ЛР №8, варіант 21.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Стрілки слайдера: перемикають заголовок (простий слайдер без бібліотек)
+    const slides = [
+      "We Provide Best Locksmith Services All Over World",
+      "Fast &amp; Reliable Emergency Lockout Service 24/7",
+      "Modern Smart Locks And Access Control Systems"
+    ];
+    let current = 0;
+    const title = document.querySelector(".hero-box h1");
+    function show(step) {
+      current = (current + step + slides.length) % slides.length;
+      title.innerHTML = slides[current];
+    }
+    document.querySelector(".hero-arrow.prev").addEventListener("click", () => show(-1));
+    document.querySelector(".hero-arrow.next").addEventListener("click", () => show(1));
+    // закриваємо мобільне меню після вибору пункту
+    document.querySelectorAll(".main-nav a").forEach(a =>
+      a.addEventListener("click", () => { document.getElementById("menu-toggle").checked = false; })
+    );
+  </script>
+</body>
+</html>

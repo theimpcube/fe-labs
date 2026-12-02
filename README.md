@@ -27,17 +27,7 @@ npm install
 npm run dev
 ```
 
-## Публікація на GitHub Pages
+## GitHub Pages
 
-```bash
-git init
-git add .
-git commit -m "Лабораторні роботи 1-8"
-git branch -M main
-git remote add origin https://github.com/theimpcube/fe-labs.git
-git push -u origin main
-for i in 1 2 3 4 5 6 7 8; do git tag lab$i; done
-git push origin --tags
-```
-
-Потім: Settings → Pages → Deploy from a branch → `main` / `(root)`.
+Сайт публікується з гілки `main` (Settings → Pages → Deploy from a branch → `main` / `(root)`):
+https://theimpcube.github.io/fe-labs/

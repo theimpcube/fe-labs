@@ -7,15 +7,35 @@ export const MONTHS = [
   "Липень", "Серпень", "Вересень", "Жовтень", "Листопад", "Грудень",
 ];
 
-// Розклад дзвінків (пари по 1 год 35 хв)
-export const PAIRS = [
-  { n: 1, start: "08:30", end: "10:05" },
-  { n: 2, start: "10:25", end: "12:00" },
-  { n: 3, start: "12:20", end: "13:55" },
-  { n: 4, start: "14:15", end: "15:50" },
-  { n: 5, start: "16:10", end: "17:45" },
-  { n: 6, start: "18:30", end: "20:05" },
+// Типовий час пар. Користувач змінює його в налаштуваннях під свій університет
+export const DEFAULT_PAIRS = [
+  { start: "08:30", end: "10:05" },
+  { start: "10:25", end: "12:00" },
+  { start: "12:20", end: "13:55" },
+  { start: "14:15", end: "15:50" },
+  { start: "16:10", end: "17:45" },
+  { start: "18:30", end: "20:05" },
 ];
+export const MAX_PAIRS = 10;
+
+export const toMinutes = (t) => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+
+// Перевіряє час пар; повертає текст помилки або null
+export function pairsError(pairs) {
+  for (const [i, p] of pairs.entries()) {
+    if (!p.start || !p.end) return `Вкажіть початок і кінець ${i + 1}-ї пари`;
+    if (toMinutes(p.start) >= toMinutes(p.end)) return `${i + 1}-а пара має закінчуватися пізніше, ніж починається`;
+    if (i && toMinutes(p.start) < toMinutes(pairs[i - 1].end)) return `${i + 1}-а пара починається раніше, ніж закінчується ${i}-а`;
+  }
+  return null;
+}
+
+// Початок поточного семестру: 1 вересня або 1 лютого
+export function defaultSemesterStart(now = new Date()) {
+  const y = now.getFullYear(), m = now.getMonth() + 1;
+  if (m >= 9) return `${y}-09-01`;
+  return m >= 2 ? `${y}-02-01` : `${y - 1}-09-01`;
+}
 
 export const CLASS_TYPES = { lecture: "Лекція", practice: "Практика", lab: "Лабораторна" };
 export const PRIORITIES = { high: "Високий", medium: "Середній", low: "Низький" };
@@ -85,10 +105,9 @@ export function weekParity(iso, semesterStart) {
   return ((weeks % 2) + 2) % 2 === 0 ? 1 : 2;
 }
 
-export function currentPair(now = new Date()) {
+export function currentPair(pairs, now = new Date()) {
   const minutes = now.getHours() * 60 + now.getMinutes();
-  const toMin = (t) => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
-  return PAIRS.find((p) => minutes >= toMin(p.start) && minutes <= toMin(p.end))?.n ?? null;
+  return pairs.find((p) => minutes >= toMinutes(p.start) && minutes <= toMinutes(p.end))?.n ?? null;
 }
 
 export function pluralUk(n, one, few, many) {

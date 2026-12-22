@@ -1,7 +1,7 @@
 import * as store from "../store.js";
 import { taskForm } from "../forms.js";
 import { taskItem, bindTaskEvents, emptyState } from "./common.js";
-import { MONTHS, DAYS_SHORT, todayISO, toISO, fromISO, addDays, mondayOf, weekParity, formatDate, escapeHtml } from "../utils.js";
+import { MONTHS, DAYS_SHORT, todayISO, toISO, fromISO, addDays, mondayOf, formatDate, escapeHtml } from "../utils.js";
 
 export const title = "Календар";
 
@@ -55,7 +55,7 @@ export function render(root) {
       <section class="card">
         <header class="card-head">
           <h2>${formatDate(selected, { weekday: "long", day: "numeric", month: "long" })}</h2>
-          <span class="muted">${weekParity(selected, settings.semesterStart)}-й тиждень</span>
+          ${settings.weeks === 2 ? `<span class="muted">${store.weekOf(selected)}-й тиждень</span>` : ""}
         </header>
         ${onDay(selected).length ? `<ul class="task-list">${onDay(selected).map(taskItem).join("")}</ul>` : emptyState("На цей день дедлайнів немає")}
         <button class="btn btn-primary" data-new-task>+ Завдання на цей день</button>

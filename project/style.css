@@ -299,3 +299,14 @@ input[type=color] { width: 72px; height: 42px; padding: 3px; border: 1px solid v
   .class-card:not(.compact) { grid-template-columns: 92px 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ---------- час пар у налаштуваннях ---------- */
+.study-form { display: grid; gap: 16px; }
+.study-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.pair-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 10px 24px; margin: 0; padding: 0; list-style: none; }
+.pair-list li { display: flex; align-items: center; gap: 8px; }
+.pair-list b { width: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pair-list input { flex: 1; min-width: 0; }
+.study-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 680px) { .study-row { grid-template-columns: 1fr; } }
+[hidden] { display: none !important; }

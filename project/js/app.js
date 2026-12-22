@@ -45,10 +45,11 @@ window.addEventListener("hashchange", () => {
   window.scrollTo(0, 0);
 });
 
-store.subscribe(() => {
+store.subscribe((_, { redraw = true }) => {
   // запам'ятовуємо, на якому завданні був фокус, щоб не збивати роботу з клавіатури
   const taskId = document.activeElement?.closest?.("[data-task]")?.dataset.task;
   applyTheme();
+  if (!redraw) return;
   draw(new URLSearchParams()); // без параметрів: вибрані користувачем фільтри лишаються
   if (taskId) main.querySelector(`[data-task="${CSS.escape(taskId)}"] [data-toggle]`)?.focus();
 });

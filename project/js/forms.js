@@ -1,7 +1,7 @@
 // Форми додавання/редагування, які використовуються на кількох екранах
 import * as store from "./store.js";
 import { openForm, confirmDialog, toast } from "./ui.js";
-import { DAYS, PAIRS, CLASS_TYPES, PRIORITIES, todayISO, addDays } from "./utils.js";
+import { DAYS, CLASS_TYPES, PRIORITIES, todayISO, addDays } from "./utils.js";
 
 const subjectOptions = () => store.getState().subjects.map((s) => [s.id, s.name]);
 
@@ -45,14 +45,15 @@ export function classForm(cls = null, defaults = {}) {
   if (needSubjects()) return;
   const c = cls || { subjectId: store.getState().subjects[0].id, day: defaults.day || 1, pair: defaults.pair || 1,
     type: "lecture", room: "", week: defaults.week || "both" };
+  const twoWeeks = store.getState().settings.weeks === 2;
   openForm({
     title: cls ? "Редагувати пару" : "Нова пара",
     fields: [
       { name: "subjectId", label: "Предмет", type: "select", value: c.subjectId, options: subjectOptions() },
       { name: "type", label: "Тип заняття", type: "select", value: c.type, options: Object.entries(CLASS_TYPES) },
       { name: "day", label: "День", type: "select", value: c.day, options: DAYS.map((d, i) => [i + 1, d]) },
-      { name: "pair", label: "Пара", type: "select", value: c.pair, options: PAIRS.map((p) => [p.n, `${p.n} пара (${p.start}–${p.end})`]) },
-      { name: "week", label: "Тиждень", type: "select", value: c.week, options: [["both", "Щотижня"], ["1", "Тільки 1-й тиждень"], ["2", "Тільки 2-й тиждень"]] },
+      { name: "pair", label: "Пара", type: "select", value: c.pair, options: store.getPairs().map((p) => [p.n, `${p.n} пара (${p.start}–${p.end})`]) },
+      ...(twoWeeks ? [{ name: "week", label: "Тиждень", type: "select", value: c.week, options: [["both", "Щотижня"], ["1", "Тільки 1-й тиждень"], ["2", "Тільки 2-й тиждень"]] }] : []),
       { name: "room", label: "Аудиторія або посилання", value: c.room, placeholder: "ауд. 301 / Zoom" },
     ],
     extraButton: cls && {
@@ -64,10 +65,10 @@ export function classForm(cls = null, defaults = {}) {
       },
     },
     onSubmit(v) {
-      const data = { ...v, day: Number(v.day), pair: Number(v.pair) };
+      const data = { week: c.week, ...v, day: Number(v.day), pair: Number(v.pair) };
       const clash = store.getState().classes.find((x) => x.id !== cls?.id && x.day === data.day && x.pair === data.pair
         && (x.week === "both" || data.week === "both" || x.week === data.week));
-      if (clash) return `На цей час уже стоїть «${store.subjectById(clash.subjectId)?.name ?? "інша пара"}»`;
+      if (clash) return `На цей час уже стоїть «${store.subjectById(clash.subjectId)?.name ?? "інша пара"}»${!twoWeeks && clash.week === "2" ? " (прихована пара 2-го тижня)" : ""}`;
       if (cls) { store.update("classes", cls.id, data); toast("Розклад оновлено"); }
       else { store.add("classes", data); toast("Пару додано"); }
     },

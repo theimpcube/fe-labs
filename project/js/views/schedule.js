@@ -1,7 +1,7 @@
 import * as store from "../store.js";
 import { classForm } from "../forms.js";
 import { classItem, bindTaskEvents, emptyState } from "./common.js";
-import { DAYS, DAYS_SHORT, PAIRS, todayISO, weekday, weekParity } from "../utils.js";
+import { DAYS, DAYS_SHORT, todayISO, weekday } from "../utils.js";
 
 export const title = "Розклад";
 
@@ -10,8 +10,10 @@ let selectedWeek = null; // 1 або 2; null — поточний тиждень
 export function render(root) {
   const { classes, settings } = store.getState();
   const today = todayISO();
-  const currentWeek = weekParity(today, settings.semesterStart);
-  const week = selectedWeek ?? currentWeek;
+  const twoWeeks = settings.weeks === 2;
+  const pairs = store.getPairs();
+  const currentWeek = store.weekOf(today);
+  const week = twoWeeks ? selectedWeek ?? currentWeek : 1;
   const todayDay = weekday(today);
   const visible = classes.filter((c) => c.week === "both" || Number(c.week) === week);
   const at = (day, pair) => visible.find((c) => c.day === day && c.pair === pair);
@@ -19,18 +21,18 @@ export function render(root) {
   root.innerHTML = `
     <section class="page-head">
       <h1>Розклад</h1>
-      <div class="segmented" role="tablist" aria-label="Тиждень">
+      ${twoWeeks ? `<div class="segmented" role="tablist" aria-label="Тиждень">
         ${[1, 2].map((w) => `<button role="tab" data-week="${w}" aria-selected="${w === week}" class="${w === week ? "active" : ""}">
           ${w}-й тиждень${w === currentWeek ? " · зараз" : ""}</button>`).join("")}
-      </div>
+      </div>` : ""}
       <button class="btn btn-primary" data-new-class>+ Пара</button>
     </section>
 
     <!-- Десктоп: сітка «дні × пари» -->
-    <section class="card timetable" aria-label="Розклад на ${week}-й тиждень">
+    <section class="card timetable" aria-label="Розклад${twoWeeks ? ` на ${week}-й тиждень` : ""}">
       <div class="tt-corner"></div>
       ${DAYS.map((d, i) => `<div class="tt-day ${i + 1 === todayDay && week === currentWeek ? "is-today" : ""}">${d}</div>`).join("")}
-      ${PAIRS.map((p) => `
+      ${pairs.map((p) => `
         <div class="tt-pair"><strong>${p.n}</strong><span>${p.start}</span><span>${p.end}</span></div>
         ${DAYS.map((_, i) => {
           const c = at(i + 1, p.n);

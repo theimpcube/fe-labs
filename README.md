@@ -13,7 +13,7 @@
 | 6 | JSON, API, fetch, Promise | [lab6](lab6/) |
 | 7 | React: компоненти і props | [lab7](lab7/) |
 | 8 | Верстка сайту за зразком (Locksmith) | [lab8](lab8/) |
-| Проєкт | StudyPlan — планер студента | [project](project/) |
+| Проєкт | StudyPlan — планер для студентів будь-якого університету | [project](project/) |
 
 ## Як переглянути
 

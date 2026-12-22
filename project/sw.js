@@ -1,5 +1,5 @@
 // Service worker: спершу мережа, а без інтернету — збережена копія
-const CACHE = "studyplan-v1";
+const CACHE = "studyplan-v2";
 const FILES = [
   "./", "index.html", "style.css", "manifest.webmanifest", "icon.svg",
   "fonts/geologica-cyrillic-wght-normal.woff2", "fonts/geologica-latin-wght-normal.woff2",

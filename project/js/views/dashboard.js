@@ -1,7 +1,7 @@
 import * as store from "../store.js";
 import { taskForm } from "../forms.js";
 import { taskItem, classItem, bindTaskEvents, emptyState } from "./common.js";
-import { todayISO, weekday, weekParity, formatDate, currentPair, escapeHtml, pluralUk, DAYS } from "../utils.js";
+import { todayISO, weekday, formatDate, currentPair, escapeHtml, pluralUk, DAYS } from "../utils.js";
 
 export const title = "Огляд";
 
@@ -9,8 +9,8 @@ export function render(root) {
   const { tasks, classes, subjects, settings } = store.getState();
   const today = todayISO();
   const day = weekday(today);
-  const parity = weekParity(today, settings.semesterStart);
-  const nowPair = currentPair();
+  const parity = store.weekOf(today);
+  const nowPair = currentPair(store.getPairs());
 
   const todayClasses = day <= 6
     ? classes.filter((c) => c.day === day && (c.week === "both" || Number(c.week) === parity)).sort((a, b) => a.pair - b.pair)
@@ -27,7 +27,7 @@ export function render(root) {
     <section class="hero">
       <div>
         <h1>${greeting}, ${escapeHtml(settings.name || "студенте")}!</h1>
-        <p>${formatDate(today, { weekday: "long", day: "numeric", month: "long" })} · <strong>${parity}-й тиждень</strong></p>
+        <p>${formatDate(today, { weekday: "long", day: "numeric", month: "long" })}${settings.weeks === 2 ? ` · <strong>${parity}-й тиждень</strong>` : ""}</p>
       </div>
       <button class="btn btn-primary" data-new-task>+ Завдання</button>
     </section>

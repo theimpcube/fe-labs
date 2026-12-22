@@ -1,7 +1,7 @@
 // Спільна розмітка для карток завдань і пар
 import * as store from "../store.js";
 import { taskForm, classForm } from "../forms.js";
-import { escapeHtml, relativeDue, formatDate, todayISO, PRIORITIES, CLASS_TYPES, PAIRS } from "../utils.js";
+import { escapeHtml, relativeDue, formatDate, todayISO, PRIORITIES, CLASS_TYPES } from "../utils.js";
 
 export function taskItem(task) {
   const subject = store.subjectById(task.subjectId);
@@ -28,12 +28,13 @@ export function taskItem(task) {
 
 export function classItem(cls, { compact = false } = {}) {
   const subject = store.subjectById(cls.subjectId);
-  const pair = PAIRS.find((p) => p.n === cls.pair);
+  const twoWeeks = store.getState().settings.weeks === 2;
+  const pair = store.getPairs().find((p) => p.n === cls.pair);
   return `
     <button class="class-card ${compact ? "compact" : ""}" data-class="${cls.id}" style="--c:${subject?.color ?? "#888"}">
       <span class="class-time">${pair.start}–${pair.end}</span>
       <span class="class-name">${escapeHtml(subject?.name ?? "—")}</span>
-      <span class="class-sub">${CLASS_TYPES[cls.type]}${cls.room ? " · " + escapeHtml(cls.room) : ""}${cls.week !== "both" ? ` · ${cls.week}‑й тиж.` : ""}</span>
+      <span class="class-sub">${CLASS_TYPES[cls.type]}${cls.room ? " · " + escapeHtml(cls.room) : ""}${twoWeeks && cls.week !== "both" ? ` · ${cls.week}‑й тиж.` : ""}</span>
     </button>`;
 }
 

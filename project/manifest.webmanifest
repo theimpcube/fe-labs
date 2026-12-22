@@ -1,0 +1,11 @@
+{
+  "name": "StudyPlan — планер студента",
+  "short_name": "StudyPlan",
+  "lang": "uk",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fb",
+  "theme_color": "#2a3f9d",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

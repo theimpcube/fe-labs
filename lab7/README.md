@@ -21,6 +21,11 @@ npm run build     # результат у папці dist/
 npm run preview   # перегляд зібраної версії
 ```
 
+## Онлайн-версія
+
+Зібрана версія лежить у папці `demo/` і відкривається на GitHub Pages:
+https://theimpcube.github.io/fe-labs/lab7/demo/
+
 ## Структура
 
 - `src/components/Header.jsx` — функціональний компонент

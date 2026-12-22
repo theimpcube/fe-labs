@@ -19,7 +19,7 @@
 ЛР 1–6 і 8 — статичні сторінки: відкрийте `labN/index.html` у браузері
 або перейдіть на GitHub Pages: `https://theimpcube.github.io/fe-labs/labN/`.
 
-ЛР 7 (React + Vite):
+ЛР 7 (React + Vite): зібрана версія — `https://theimpcube.github.io/fe-labs/lab7/demo/`, запуск з вихідного коду:
 
 ```bash
 cd lab7
